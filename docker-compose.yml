@@ -45,6 +45,26 @@ services:
     ports:
       - "8888:8888"
 
+  grafana:
+    image: grafana/grafana:9.5.21
+    container_name: grafana
+    restart: always
+    depends_on:
+      - influxdb
+      - kapacitor
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    env_file:
+      - .env
+    environment:
+      # allow Grafana admin to be set from the environment file if desired
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+
 volumes:
   influxdb-data:
   kapacitor-data:
+  grafana-data:
