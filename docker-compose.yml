@@ -20,6 +20,8 @@ services:
       - influxdb
     volumes:
       - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+    env_file:
+      - .env
 
   kapacitor:
     image: kapacitor:1.6
@@ -44,6 +46,8 @@ services:
       - kapacitor
     ports:
       - "8888:8888"
+    env_file:
+      - .env
 
   grafana:
     image: grafana/grafana:9.5.21
